@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FireWatch · YOLOv8 Fire &amp; Smoke Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="flame">🔥</span> FireWatch <small>YOLOv8 fire &amp; smoke detection</small></div>
+  <div class="meta">Classes: {{ classes|join(', ') }} · Confidence ≥ {{ conf }} · E-mail alerts: <b>{{ 'ON' if alert_enabled else 'OFF' }}</b></div>
+</header>
+
+<main>
+  <section class="card live">
+    <div class="card-head">
+      <h2>Live camera</h2>
+      <div>
+        <button id="startBtn">Start</button>
+        <button id="stopBtn" class="ghost">Stop</button>
+      </div>
+    </div>
+    <div class="feed">
+      <img id="feed" alt="Live feed" hidden>
+      <p id="feedHint">Press <b>Start</b> to open the webcam / CCTV stream.</p>
+    </div>
+    <div class="stats">
+      <div><span id="fps">0</span><label>FPS</label></div>
+      <div><span id="ms">0</span><label>ms / frame</label></div>
+      <div><span id="nDet">0</span><label>detections</label></div>
+      <div id="banner" class="banner ok">No fire detected</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Upload image or video</h2></div>
+    <form id="uploadForm">
+      <input type="file" id="file" name="file" accept="image/*,video/*" required>
+      <button type="submit">Detect</button>
+    </form>
+    <div id="uploadResult" class="result"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Event log</h2><small>also saved to logs/events.csv</small></div>
+    <table>
+      <thead><tr><th>Time</th><th>Source</th><th>Detected</th><th>Conf.</th><th>E-mail</th></tr></thead>
+      <tbody id="events"><tr><td colspan="5" class="muted">No events yet</td></tr></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

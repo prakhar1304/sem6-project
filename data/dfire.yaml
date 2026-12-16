@@ -1,0 +1,9 @@
+# dfire.yaml - D-Fire dataset configuration for YOLOv8
+# Download with: python scripts/download_dataset.py
+path: ./D-fire
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 2
+names: ["Fire", "Smoke"]

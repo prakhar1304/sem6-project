@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+runs/
+D-fire/
+datasets/
+weights/*.pt
+app/static/uploads/
+app/static/outputs/
+logs/
+*.log
+.ipynb_checkpoints/
+.DS_Store
+
+# keep docs even if a global gitignore excludes them
+!*.md
+!weights/.gitkeep
